@@ -7,7 +7,7 @@
 
   <strong>A fast, minimal Hugo theme for focused blogging with dark mode.</strong>
   <br />
-  [Website Demo ↗](https://blog.ramenaru.me) 
+  [Website Demo ↗](https://blog.ramenaru.com) 
 
   [![MIT Licenses](https://img.shields.io/github/license/ramenaru/shouyu)](LICENSE)
   [![Issues](https://img.shields.io/github/issues/ramenaru/shouyu)](https://github.com/ramenaru/shouyu/issues)
