@@ -1,0 +1,7 @@
+{{ with .tags }}
+<ul class="slash-list">
+  {{ range . }}
+  <li><a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}">{{ . }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

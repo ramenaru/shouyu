@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="section">
+  <div class="band">
+    <h1 class="band-label">{{ .Title }}</h1>
+    <span class="jp">タグ</span>
+  </div>
+
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+
+  {{ with .Data.Terms.ByCount }}
+  <ul class="roll">
+    {{ range . }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}">
+        <span class="roll-name">{{ .Page.Title }}</span>
+        <span class="roll-count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p class="lede">No tags yet.</p>
+  {{ end }}
+</section>
+{{ end }}

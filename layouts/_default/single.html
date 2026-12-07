@@ -1,39 +1,48 @@
 {{ define "main" }}
-<article class="single-post">
-    <header class="post-header">
-        <div class="post-meta">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">
-                {{ .Date.Format "January 2, 2006" }}
-            </time>
-            {{ if .ReadingTime }}<span>· {{ .ReadingTime }} min read</span>{{ end }}
-        </div>
-        
-        <h1 class="post-title">{{ .Title }}</h1>
-        {{ if .Description }}<p class="post-description">{{ .Description }}</p>{{ end }}
-    </header>
-    
-    {{ partial "toc.html" . }}
-    
-    <div class="post-content">
-        {{ .Content }}
-    </div>
-    
-    {{ if or .PrevInSection .NextInSection }}
-    <div class="post-navigation">
-        {{ with .PrevInSection }}
-        <div class="prev-post">
-            <span class="nav-label">← Previous</span>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </div>
-        {{ end }}
-        
-        {{ with .NextInSection }}
-        <div class="next-post">
-            <span class="nav-label">Next →</span>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        </div>
-        {{ end }}
+{{ $isPost := eq .Section "posts" }}
+<article class="article">
+  <header class="article-head">
+    <h1 class="article-title">{{ .Title }}</h1>
+
+    {{ if $isPost }}
+    <div class="article-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <span class="sep">/</span>
+      <span>{{ .ReadingTime }} min read</span>
     </div>
     {{ end }}
+
+    {{ with .Description }}<p class="article-desc">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ partial "toc.html" . }}
+
+  <div class="prose">{{ .Content }}</div>
+
+  {{ with .Params.tags }}
+  <footer class="post-tail">
+    <div class="tail-block">
+      <div class="tail-label">Tags</div>
+      {{ partial "tags.html" (dict "tags" .) }}
+    </div>
+  </footer>
+  {{ end }}
 </article>
+
+{{ if or .PrevInSection .NextInSection }}
+<nav class="pnav" aria-label="Posts">
+  {{ with .PrevInSection }}
+  <div class="pnav-item prev">
+    <span class="pnav-label">Previous</span>
+    <span class="pnav-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+  </div>
+  {{ end }}
+  {{ with .NextInSection }}
+  <div class="pnav-item next">
+    <span class="pnav-label">Next</span>
+    <span class="pnav-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+  </div>
+  {{ end }}
+</nav>
+{{ end }}
 {{ end }}

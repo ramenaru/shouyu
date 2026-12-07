@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="notfound">
+  <h1>404</h1>
+  <span class="err">page not found</span>
+  <p>That page isn't here. The link may be old, or the address may have a typo in it.</p>
+  <div class="notfound-links">
+    <div class="tail-label">Try</div>
+    <ul class="slash-list">
+      <li><a href="{{ site.Home.RelPermalink }}">home</a></li>
+      <li><a href="{{ "posts" | relURL }}">archive</a></li>
+      <li><a href="{{ "tags" | relURL }}">tags</a></li>
+    </ul>
+  </div>
+</div>
+{{ end }}

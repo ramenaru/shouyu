@@ -1,57 +1,30 @@
 {{ define "main" }}
-<div class="posts-list">
-    <h1 class="hero-title">{{ .Title }}</h1>
-    
-    {{ if .Description }}
-    <p class="hero-description" style="margin-bottom: 3rem;">{{ .Description }}</p>
+{{ $isTerm := eq .Kind "term" }}
+<section class="section">
+  <div class="band">
+    <h1 class="band-label">{{ if $isTerm }}tag: {{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    <span class="jp">{{ if $isTerm }}タグ{{ else }}保管{{ end }}</span>
+  </div>
+
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+
+  {{ $pages := .Paginator.Pages }}
+  {{ if $pages }}
+  <div class="rows">
+    {{ range $pages }}
+    {{ partial "post-row.html" (dict "page" . "level" 2) }}
     {{ end }}
-    
-    <div class="post-grid">
-        {{ range .Paginator.Pages }}
-        <article class="post-card">
-            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">
-                {{ .Date.Format "January 2, 2006" }}
-            </time>
-            
-            <h3 class="post-title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </h3>
-            
-            {{ if .Description }}
-            <p class="post-excerpt">{{ .Description }}</p>
-            {{ else }}
-            <p class="post-excerpt">{{ .Summary | truncate 200 }}</p>
-            {{ end }}
-            
-            {{ if .Params.tags }}
-            <div class="post-tags">
-                {{ range first 3 .Params.tags }}
-                <a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}" class="post-tag">{{ . }}</a>
-                {{ end }}
-            </div>
-            {{ end }}
-        </article>
-        {{ end }}
-    </div>
-    
-    {{ if gt .Paginator.TotalPages 1 }}
-    <nav class="pagination">
-        {{ if .Paginator.HasPrev }}
-        <a href="{{ .Paginator.Prev.URL }}" class="pagination-link">← Previous</a>
-        {{ else }}
-        <span></span>
-        {{ end }}
-        
-        <span class="pagination-info">
-            Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }}
-        </span>
-        
-        {{ if .Paginator.HasNext }}
-        <a href="{{ .Paginator.Next.URL }}" class="pagination-link">Next →</a>
-        {{ else }}
-        <span></span>
-        {{ end }}
-    </nav>
-    {{ end }}
-</div>
+  </div>
+  {{ else }}
+  <p class="lede">Nothing here yet.</p>
+  {{ end }}
+
+  {{ if gt .Paginator.TotalPages 1 }}
+  <nav class="pager" aria-label="Pagination">
+    {{ with .Paginator.Prev }}<a href="{{ .URL }}">newer</a>{{ else }}<span></span>{{ end }}
+    <span class="pager-count">page {{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}</span>
+    {{ with .Paginator.Next }}<a href="{{ .URL }}">older</a>{{ else }}<span></span>{{ end }}
+  </nav>
+  {{ end }}
+</section>
 {{ end }}

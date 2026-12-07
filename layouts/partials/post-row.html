@@ -1,0 +1,17 @@
+{{- $page := .page -}}
+{{- $level := .level | default 3 -}}
+<article class="post-row">
+  <time class="post-when" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
+  <div>
+    {{ if eq $level 2 }}
+    <h2 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    {{ else }}
+    <h3 class="post-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    {{ end }}
+    {{ with $page.Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+    <div class="post-foot">
+      <span>{{ $page.ReadingTime }} min read</span>
+      {{ with $page.Params.tags }}{{ partial "tags.html" (dict "tags" .) }}{{ end }}
+    </div>
+  </div>
+</article>

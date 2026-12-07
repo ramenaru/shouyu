@@ -1,6 +1,10 @@
-{{ if and (ne .TableOfContents "<nav id=\"TableOfContents\"></nav>") (.Params.toc | default true) }}
-<aside class="post-toc">
-    <div class="toc-title">Table of Contents</div>
-    {{ .TableOfContents }}
-</aside>
+{{ $toc := .TableOfContents }}
+{{ if and $toc (ne $toc "<nav id=\"TableOfContents\"></nav>") .Params.toc }}
+<div class="toc">
+  <div class="band">
+    <p class="band-label">On this page</p>
+    <span class="jp">目次</span>
+  </div>
+  <div class="toc-body">{{ $toc }}</div>
+</div>
 {{ end }}
