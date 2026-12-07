@@ -1,8 +1,12 @@
 name = "Shouyu"
 license = "MIT"
 licenselink = "https://github.com/ramenaru/shouyu/blob/main/LICENSE"
-description = "A fast, minimal Hugo theme for focused blogging with dark mode."
+description = "A warm, editorial Hugo theme for personal writing: cream paper, one column of text, section bands, light and dark."
 homepage = "https://github.com/ramenaru/shouyu"
-tags = ["blog", "minimal", "dark", "fast", "terminal"]
-features = ["dark mode", "responsive", "table of contents"]
-min_version = "0.110.0"
+tags = ["blog", "minimal", "light", "dark", "editorial", "responsive", "scss"]
+features = ["light and dark mode", "remembered appearance", "reading-first layout", "table of contents", "syntax highlighting", "responsive", "no JavaScript required"]
+min_version = "0.153.0"
+
+[author]
+  name = "ramenaru"
+  homepage = "https://ramenaru.com"
