@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en" }}">
+<html lang="{{ site.Language.Locale | default "en" }}">
 <head>
-    {{ partial "head.html" . }}
+  {{ partial "head.html" . }}
 </head>
-<body>
+<body id="top">
+  {{ partial "topbar.html" . }}
+
+  <main class="page">
     {{ partial "header.html" . }}
-    
-    <main class="main-container">
-        {{ block "main" . }}{{ end }}
-    </main>
-    
+    {{ block "main" . }}{{ end }}
     {{ partial "footer.html" . }}
+  </main>
 </body>
 </html>

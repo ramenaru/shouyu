@@ -1,35 +1,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+<meta name="theme-color" content="#efe9da" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1017" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 
-{{ if .Description }}
-<meta name="description" content="{{ .Description }}">
-{{ else if .Site.Params.description }}
-<meta name="description" content="{{ .Site.Params.description }}">
+{{ with site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
+{{ with site.Params.appleTouchIcon }}<link rel="apple-touch-icon" href="{{ . | relURL }}">{{ end }}
+
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s 「%s」" site.Title .Title }}{{ end }}</title>
+
+{{ with or .Description site.Params.description }}
+<meta name="description" content="{{ . }}">
 {{ end }}
 
-{{ if .Keywords }}
-<meta name="keywords" content="{{ delimit .Keywords "," }}">
-{{ else if .Site.Params.keywords }}
-<meta name="keywords" content="{{ delimit .Site.Params.keywords "," }}">
+{{ with .Params.tags }}
+<meta name="keywords" content="{{ delimit . ", " }}">
 {{ end }}
 
-<!-- Fonts -->
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'light' || q === 'dark') ? q : localStorage.getItem('shouyu-theme');
+      if (!t) {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { }
+  })();
+</script>
+
+<script>
+  window.shouyu = {
+    timezone: {{ or site.Params.timezone "UTC" }},
+    counter: {{ or site.Params.visitorCounter "" }}
+  };
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link
+  href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Mono:wght@400;500&display=swap"
+  rel="stylesheet">
 
-<!-- CSS -->
 {{ $css := resources.Get "scss/main.scss" }}
 {{ if $css }}
-  {{ $options := dict "enableSourceMap" true }}
-  {{ $css = $css | css.Sass $options | resources.Minify | resources.Fingerprint }}
-  <link rel="stylesheet" href="{{ $css.Permalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $css = $css | css.Sass (dict "outputStyle" "compressed") | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{ end }}
 
-<!-- RSS -->
+{{ $js := resources.Get "js/site.js" }}
+{{ if $js }}
+{{ $js = $js | resources.Minify | resources.Fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
+
 {{ with .OutputFormats.Get "rss" }}
-<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{ end }}
 
+{{ template "_internal/opengraph.html" . }}
+{{ template "_internal/twitter_cards.html" . }}
 {{ hugo.Generator }}
+
+{{ if templates.Exists "partials/custom/head.html" }}{{ partial "custom/head.html" . }}{{ end }}

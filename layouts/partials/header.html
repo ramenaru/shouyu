@@ -1,13 +1,25 @@
-<header class="site-header">
-    <div class="header-container">
-        <a href="{{ .Site.BaseURL }}" class="site-title">
-            {{ .Site.Title }}
-        </a>
-        
-        {{ if .Site.Params.mainSiteUrl }}
-        <a href="{{ .Site.Params.mainSiteUrl }}" class="main-site-link" target="_blank" rel="noopener">
-            Main Site ↗
-        </a>
-        {{ end }}
-    </div>
+<header class="masthead">
+  <a class="brand" href="{{ site.Home.RelPermalink }}">
+    {{ $logo := or site.Params.logo "images/ramen.png" }}
+    <img class="brand-icon" src="{{ $logo | relURL }}" alt="" width="80" height="80">
+    <span class="brand-text">
+      <span class="brand-name">{{ site.Title }}</span>
+      {{ with site.Params.brandJp }}<span class="brand-jp">{{ . }}</span>{{ end }}
+    </span>
+  </a>
+  {{ with site.Params.tagline }}<p class="brand-tag">{{ . }}</p>{{ end }}
 </header>
+
+<div class="rule" aria-hidden="true"></div>
+
+{{ if site.Menus.main }}
+<nav class="mainnav" aria-label="Main">
+  {{ $current := strings.TrimSuffix "/" .RelPermalink }}
+  {{ range site.Menus.main }}
+  {{ $url := .URL }}
+  {{ $external := hasPrefix $url "http" }}
+  {{ if not $external }}{{ $url = $url | relURL }}{{ end }}
+  <a href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}{{ if eq (strings.TrimSuffix "/" $url) $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
+  {{ end }}
+</nav>
+{{ end }}

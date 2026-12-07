@@ -1,0 +1,14 @@
+<div class="bar">
+  <div class="bar-inner">
+    {{ with site.Params.visitorCounter }}
+    <span class="bar-hi" data-visitor-line>hi, visitor</span>
+    {{ else }}
+    {{ with site.Params.barNote }}<span class="bar-hi">{{ . }}</span>{{ end }}
+    {{ end }}
+    <span class="bar-spacer"></span>
+    <span class="bar-clock">
+      {{ with site.Params.clockLabel }}{{ . }} {{ end }}<b data-clock>--:--</b>
+    </span>
+    <button class="themer" type="button" data-theme-toggle aria-live="polite">theme: light</button>
+  </div>
+</div>
