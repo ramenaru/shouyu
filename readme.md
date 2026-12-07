@@ -1,5 +1,9 @@
 # Shouyu
 
+<p align="center">
+  <a href="https://blog.ramenaru.com"><img src="https://raw.githubusercontent.com/ramenaru/shouyu/main/static/images/banner.png" alt="The Shouyu theme on a personal blog"></a>
+</p>
+
 A warm, editorial Hugo theme for personal writing. Cream paper, one column of
 running text, printed-paper section bands, and light and dark appearance that
 remembers the reader's choice.
@@ -153,10 +157,33 @@ hugo-site/
 └── static/           # images, fonts, files
 ```
 
+## Change notes
+
+### v2.0 (December 2026)
+
+This release rebuilds the theme around a warm printed page, replacing the
+earlier dark terminal look.
+
+- New palette: cream paper, charcoal ink, periwinkle section bands, and a bowl
+  red accent.
+- New type: Oswald for display and labels, Noto Sans for body, Noto Sans Mono
+  for dates, tags, and small print.
+- Rebuilt home, archive, post, tag, and 404 layouts around one reading column.
+- Dated archive rows with a fixed date column, and previous and next links on
+  posts.
+- Light is now the default, with a dark toggle that remembers the choice.
+- Optional visitor counter, off unless a key is set.
+- Table of contents is opt in per page with `toc: true`.
+- Refreshed example site, showcase screenshot, and documentation.
+
+### v1.0
+
+- First public release. A fast, minimal Hugo theme with dark mode.
+
 ## Credits
 
 Built by [ramenaru](https://ramenaru.com). The bundled `static/images/banner.png`
-is a screenshot of the theme's own example site.
+is a screenshot of the theme in use on blog.ramenaru.com.
 
 ## License
 
