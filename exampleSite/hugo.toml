@@ -1,37 +1,52 @@
-baseURL = "https://blog.johndoe.dev/"
-languageCode = "en-us"
-title = "John Doe's Tech Blog"
+baseURL = "https://example.org/"
+locale = "en-us"
+title = "Shouyu"
 theme = "shouyu"
 
 [params]
-  heroTitle = "John Doe"
-  heroDescription = "Backend developer writing about Rust, Go, and Linux"
-  mainSiteUrl = "https://johndoe.dev"
-  rss = true
-  github = "https://github.com/johndoe"
-  twitter = "https://twitter.com/johndoe"
-  linkedin = "https://linkedin.com/in/johndoe"
+  heroTitle = "Hello, welcome here"
+  heroDescription = "Short notes on tech, books, and the everyday things between them. A demo site for the shouyu theme."
+  tagline = "a demo corner of the web"
+  brandJp = "ショウユ"
+  clockLabel = "Indonesia"
+  timezone = "Asia/Jakarta"
+  # visitorCounter = "shouyu-demo"   # uncomment to show a live visitor count
 
 [menu]
-  [[menu.footer]]
+  [[menu.main]]
+    name = "Archive"
+    url = "/posts"
+    weight = 1
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags"
+    weight = 2
+  [[menu.main]]
     name = "About"
     url = "/about"
+    weight = 3
+  [[menu.main]]
+    name = "example.org"
+    url = "https://example.org"
+    weight = 4
+  [[menu.footer]]
+    name = "Archive"
+    url = "/posts"
     weight = 1
   [[menu.footer]]
-    name = "All Posts"
-    url = "/posts"
+    name = "Tags"
+    url = "/tags"
     weight = 2
-  [[menu.footer]]
-    name = "Projects"
-    url = "https://johndoe.dev/projects"
-    weight = 3
-  [[menu.footer]]
-    name = "Contact"
-    url = "https://johndoe.dev/contact"
-    weight = 4
 
 [permalinks]
   posts = "/:year/:month/:slug/"
+
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    noClasses = false
 
 [build]
   writeStats = true

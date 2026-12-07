@@ -3,21 +3,21 @@ title: "About"
 date: 2024-01-15
 ---
 
-## About This Blog
+## This blog
 
-This is a simple blog built with Hugo and Shouyu theme.
+A demo site for the shouyu theme: warm paper, one column of text, and almost no furniture around it. The real thing lives at [blog.ramenaru.com](https://blog.ramenaru.com).
 
-## My Picture
-![Scenario 1: Across columns](/images/person.jpg)
+## The picture
 
-## Features
+![A portrait](/images/person.jpg)
 
-- Minimal design
-- Dark theme
-- Code highlighting
-- Fast loading
+## What the theme does
+
+- One column, sized for reading rather than for screenshots
+- Light and dark appearance, remembered between visits
+- Section bands for openers, and a table of contents for long posts
+- Fenced code, tables, and blockquotes in the same palette as the rest
 
 ## Contact
 
-Email: hello@example.com
-
+Email: hello@example.org
