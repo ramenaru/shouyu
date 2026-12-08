@@ -1,0 +1,7 @@
+# Hugo version constraints for the Hugo Themes directory build.
+# The stylesheet is compiled with Hugo's Sass pipeline, so the extended
+# edition is required.
+[module]
+  [module.hugoVersion]
+    extended = true
+    min = "0.153.0"

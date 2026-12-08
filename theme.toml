@@ -3,6 +3,7 @@ license = "MIT"
 licenselink = "https://github.com/ramenaru/shouyu/blob/main/LICENSE"
 description = "A warm, editorial Hugo theme for personal writing: cream paper, one column of text, section bands, light and dark."
 homepage = "https://github.com/ramenaru/shouyu"
+demosite = "https://blog.ramenaru.com"
 tags = ["blog", "minimal", "light", "dark", "editorial", "responsive", "scss"]
 features = ["light and dark mode", "remembered appearance", "reading-first layout", "table of contents", "syntax highlighting", "responsive", "no JavaScript required"]
 min_version = "0.153.0"
